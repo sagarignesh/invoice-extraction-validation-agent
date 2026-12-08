@@ -1,0 +1,26 @@
+Invoice Number: INV-30991
+Source File: 04_incorrect_tax_calculation.pdf
+Overall Status: ERROR
+Summary: Invoice failed validation with 1 error(s) and 0 warning(s).
+
+Total Fields Checked: 13
+Passed: 12 | Warnings: 0 | Errors: 1 | Review Required: 0
+
+Field                    | Extracted Value          | Status           | Issue
+----------------------------------------------------------------------------------------------------
+OCR Quality              | 99.7%                    | PASS             | Readable text extracted
+Invoice Number           | INV-30991                | PASS             | Valid
+Invoice Date             | 2026-11-22               | PASS             | Valid date
+Due Date                 | 2026-12-22               | PASS             | Valid due date
+Currency                 | GBP                      | PASS             | Valid ISO currency
+Vendor Name              | Vertex Analytics Ltd     | PASS             | Found
+Vendor Tax ID            | GB992817263              | PASS             | Detected
+Customer Name            | Thames Media Group       | PASS             | Found
+Tax Amount               | 120.0                    | ERROR            | Incorrect tax calculation: expected 200.00 at 20.0%, found 120.00 (diff 80.00)
+Total Amount             | 1120.0                   | PASS             | Calculation matches (subtotal + tax + shipping - discount)
+Line Item #1 Calculation | 1000.0                   | PASS             | 5.0 x 200.00 matches line total
+Subtotal                 | 1000.0                   | PASS             | Matches sum of line items
+Duplicate Check          | INV-30991                | PASS             | Unique within batch
+
+Recommended Corrections / Manual Review Actions:
+  1. Recalculate tax: expected 200.00 instead of 120.00.

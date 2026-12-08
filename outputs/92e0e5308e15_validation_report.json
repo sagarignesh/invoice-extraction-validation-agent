@@ -1,0 +1,141 @@
+{
+  "invoice_id": "92e0e5308e15",
+  "invoice_number": "INV-10025",
+  "source_file": "01_complete_invoice.pdf",
+  "overall_status": "PASS",
+  "fields_checked": 14,
+  "passed_count": 14,
+  "warning_count": 0,
+  "error_count": 0,
+  "review_required_count": 0,
+  "field_results": [
+    {
+      "field": "OCR Quality",
+      "category": "document",
+      "extracted_value": "99.5%",
+      "status": "PASS",
+      "issue": "Readable text extracted",
+      "expected_value": null,
+      "source_reference": null
+    },
+    {
+      "field": "Invoice Number",
+      "category": "invoice",
+      "extracted_value": "INV-10025",
+      "status": "PASS",
+      "issue": "Valid",
+      "expected_value": null,
+      "source_reference": "p.1 \"Invoice Number: INV-10025\""
+    },
+    {
+      "field": "Invoice Date",
+      "category": "invoice",
+      "extracted_value": "2026-12-01",
+      "status": "PASS",
+      "issue": "Valid date",
+      "expected_value": null,
+      "source_reference": "p.1 \"Invoice Date: 2026-12-01\""
+    },
+    {
+      "field": "Due Date",
+      "category": "invoice",
+      "extracted_value": "2026-12-31",
+      "status": "PASS",
+      "issue": "Valid due date",
+      "expected_value": null,
+      "source_reference": "p.1 \"Due Date: 2026-12-31\""
+    },
+    {
+      "field": "Currency",
+      "category": "invoice",
+      "extracted_value": "USD",
+      "status": "PASS",
+      "issue": "Valid ISO currency",
+      "expected_value": null,
+      "source_reference": "p.1 \"Currency: USD\""
+    },
+    {
+      "field": "Vendor Name",
+      "category": "vendor",
+      "extracted_value": "ABC Technologies Inc.",
+      "status": "PASS",
+      "issue": "Found",
+      "expected_value": null,
+      "source_reference": "p.1 \"ABC Technologies Inc.\""
+    },
+    {
+      "field": "Vendor Tax ID",
+      "category": "vendor",
+      "extracted_value": "US-EIN-94-3829102",
+      "status": "PASS",
+      "issue": "Detected",
+      "expected_value": null,
+      "source_reference": "p.1 \"Tax ID: US-EIN-94-3829102\""
+    },
+    {
+      "field": "Customer Name",
+      "category": "customer",
+      "extracted_value": "XYZ Corporation",
+      "status": "PASS",
+      "issue": "Found",
+      "expected_value": null,
+      "source_reference": "p.1 \"Bill To: XYZ Corporation\""
+    },
+    {
+      "field": "Tax Amount",
+      "category": "financials",
+      "extracted_value": 100.0,
+      "status": "PASS",
+      "issue": "Calculation matches (8.0%)",
+      "expected_value": 100.0,
+      "source_reference": "p.1 \"Tax (8%): 100.00\""
+    },
+    {
+      "field": "Total Amount",
+      "category": "financials",
+      "extracted_value": 1350.0,
+      "status": "PASS",
+      "issue": "Calculation matches (subtotal + tax + shipping - discount)",
+      "expected_value": 1350.0,
+      "source_reference": "p.1 \"Total Amount: 1350.00\""
+    },
+    {
+      "field": "Line Item #1 Calculation",
+      "category": "line_items",
+      "extracted_value": 1000.0,
+      "status": "PASS",
+      "issue": "2.0 x 500.00 matches line total",
+      "expected_value": 1000.0,
+      "source_reference": null
+    },
+    {
+      "field": "Line Item #2 Calculation",
+      "category": "line_items",
+      "extracted_value": 250.0,
+      "status": "PASS",
+      "issue": "1.0 x 250.00 matches line total",
+      "expected_value": 250.0,
+      "source_reference": null
+    },
+    {
+      "field": "Subtotal",
+      "category": "financials",
+      "extracted_value": 1250.0,
+      "status": "PASS",
+      "issue": "Matches sum of line items",
+      "expected_value": 1250.0,
+      "source_reference": "p.1 \"Subtotal: 1250.00\""
+    },
+    {
+      "field": "Duplicate Check",
+      "category": "batch",
+      "extracted_value": "INV-10025",
+      "status": "PASS",
+      "issue": "Unique within batch",
+      "expected_value": null,
+      "source_reference": null
+    }
+  ],
+  "recommended_actions": [],
+  "summary": "All 14 validation checks passed."
+}

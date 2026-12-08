@@ -1,0 +1,176 @@
+{
+  "invoice": {
+    "invoice_number": "INV-70700",
+    "invoice_date": "2026-11-28",
+    "due_date": "2026-12-28",
+    "purchase_order_number": "PO-9910",
+    "currency": "USD"
+  },
+  "vendor": {
+    "name": "Enterprise Systems Corp.",
+    "address": "500 Howard St, San Francisco, CA 94105",
+    "email": "ar@entsys.example.com",
+    "phone": null,
+    "tax_id": "US-CA-9981234"
+  },
+  "customer": {
+    "name": "Global FinTech Partners",
+    "address": "250 Hudson St, New York, NY 10013",
+    "tax_id": null
+  },
+  "financials": {
+    "subtotal": 2500.0,
+    "tax_rate": 10.0,
+    "tax_amount": 250.0,
+    "discount": 100.0,
+    "shipping": 0.0,
+    "total_amount": 2650.0,
+    "amount_due": 2650.0
+  },
+  "line_items": [
+    {
+      "description": "Kubernetes Cluster Setup",
+      "quantity": 1.0,
+      "unit_price": 1200.0,
+      "tax_rate": null,
+      "line_total": 1200.0
+    },
+    {
+      "description": "Security Audit Phase 1",
+      "quantity": 4.0,
+      "unit_price": 250.0,
+      "tax_rate": null,
+      "line_total": 1000.0
+    },
+    {
+      "description": "Load Testing Suite",
+      "quantity": 2.0,
+      "unit_price": 150.0,
+      "tax_rate": null,
+      "line_total": 300.0
+    }
+  ],
+  "extraction_metadata": {
+    "source_file": "08_multipage_invoice.pdf",
+    "ocr_engine": "RapidOCR (PaddleOCR-ONNX) + PyMuPDF Text",
+    "extraction_status": "completed",
+    "extraction_method": "rule_based",
+    "llm_provider": "rule_based",
+    "llm_model": "deterministic-layout-v1",
+    "page_count": 2,
+    "ocr_confidence": 99.5,
+    "extraction_confidence": 0.95,
+    "prompt_injection_detected": false,
+    "warnings": [],
+    "traceability": {
+      "invoice.invoice_number": {
+        "raw_value": "INV-70700",
+        "source_text": "Invoice Number: INV-70700",
+        "page": 1,
+        "confidence": 0.9
+      },
+      "invoice.invoice_date": {
+        "raw_value": "2026-11-28",
+        "source_text": "Invoice Date: 2026-11-28",
+        "page": 1,
+        "confidence": 0.88
+      },
+      "invoice.due_date": {
+        "raw_value": "2026-12-28",
+        "source_text": "Due Date: 2026-12-28",
+        "page": 1,
+        "confidence": 0.88
+      },
+      "invoice.purchase_order_number": {
+        "raw_value": "PO-9910",
+        "source_text": "Purchase Order Number: PO-9910",
+        "page": 1,
+        "confidence": 0.85
+      },
+      "invoice.currency": {
+        "raw_value": "USD",
+        "source_text": "Currency: USD",
+        "page": 1,
+        "confidence": 0.85
+      },
+      "vendor.name": {
+        "raw_value": "Enterprise Systems Corp.",
+        "source_text": "Enterprise Systems Corp.",
+        "page": 1,
+        "confidence": 0.8
+      },
+      "vendor.email": {
+        "raw_value": "ar@entsys.example.com",
+        "source_text": "Email: ar@entsys.example.com",
+        "page": 1,
+        "confidence": 0.92
+      },
+      "vendor.tax_id": {
+        "raw_value": "US-CA-9981234",
+        "source_text": "Tax ID: US-CA-9981234",
+        "page": 1,
+        "confidence": 0.85
+      },
+      "customer.name": {
+        "raw_value": "Global FinTech Partners",
+        "source_text": "Bill To: Global FinTech Partners",
+        "page": 1,
+        "confidence": 0.82
+      },
+      "customer.address": {
+        "raw_value": "250 Hudson St, New York, NY 10013",
+        "source_text": "250 Hudson St, New York, NY 10013",
+        "page": 1,
+        "confidence": 0.78
+      },
+      "vendor.address": {
+        "raw_value": "500 Howard St, San Francisco, CA 94105",
+        "source_text": "500 Howard St, San Francisco, CA 94105",
+        "page": 1,
+        "confidence": 0.75
+      },
+      "financials.subtotal": {
+        "raw_value": "2500.00",
+        "source_text": "Subtotal: 2500.00",
+        "page": 2,
+        "confidence": 0.9
+      },
+      "financials.tax_rate": {
+        "raw_value": "10",
+        "source_text": "Tax (10%): 250.00",
+        "page": 2,
+        "confidence": 0.88
+      },
+      "financials.tax_amount": {
+        "raw_value": "250.00",
+        "source_text": "Tax (10%): 250.00",
+        "page": 2,
+        "confidence": 0.9
+      },
+      "financials.discount": {
+        "raw_value": "100.00",
+        "source_text": "Discount: 100.00",
+        "page": 2,
+        "confidence": 0.9
+      },
+      "financials.shipping": {
+        "raw_value": "0.00",
+        "source_text": "Shipping: 0.00",
+        "page": 2,
+        "confidence": 0.9
+      },
+      "financials.total_amount": {
+        "raw_value": "2650.00",
+        "source_text": "Total Amount: 2650.00",
+        "page": 2,
+        "confidence": 0.9
+      },
+      "financials.amount_due": {
+        "raw_value": "2650.00",
+        "source_text": "Amount Due: 2650.00",
+        "page": 2,
+        "confidence": 0.9
+      }
+    }
+  }
+}

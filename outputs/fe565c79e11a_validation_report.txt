@@ -1,0 +1,27 @@
+Invoice Number: INV-90512
+Source File: 10_missing_total_amount.jpg
+Overall Status: ERROR
+Summary: Invoice failed validation with 1 error(s) and 0 warning(s).
+
+Total Fields Checked: 14
+Passed: 13 | Warnings: 0 | Errors: 1 | Review Required: 0
+
+Field                    | Extracted Value          | Status           | Issue
+----------------------------------------------------------------------------------------------------
+OCR Quality              | 99.4%                    | PASS             | Readable text extracted
+Invoice Number           | INV-90512                | PASS             | Valid
+Invoice Date             | 2026-11-29               | PASS             | Valid date
+Due Date                 | 2026-12-29               | PASS             | Valid due date
+Currency                 | USD                      | PASS             | Valid ISO currency
+Vendor Name              | Orion Marketing Agency   | PASS             | Found
+Vendor Tax ID            | US-NY-718291             | PASS             | Detected
+Customer Name            | Sterling Foods Co.       | PASS             | Found
+Total Amount             | Missing                  | ERROR            | Missing total amount
+Tax Amount               | 72.0                     | PASS             | Calculation matches (8.0%)
+Subtotal                 | 900.0                    | PASS             | Detected
+Line Item #1 Calculation | 900.0                    | PASS             | 1.0 x 900.00 matches line total
+Subtotal                 | 900.0                    | PASS             | Matches sum of line items
+Duplicate Check          | INV-90512                | PASS             | Unique within batch
+
+Recommended Corrections / Manual Review Actions:
+  1. Locate and enter the final invoice total amount.

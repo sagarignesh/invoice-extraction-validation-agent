@@ -1,0 +1,150 @@
+{
+  "invoice_id": "ee61ab446135",
+  "invoice_number": "INV-70700",
+  "source_file": "08_multipage_invoice.pdf",
+  "overall_status": "PASS",
+  "fields_checked": 15,
+  "passed_count": 15,
+  "warning_count": 0,
+  "error_count": 0,
+  "review_required_count": 0,
+  "field_results": [
+    {
+      "field": "OCR Quality",
+      "category": "document",
+      "extracted_value": "99.5%",
+      "status": "PASS",
+      "issue": "Readable text extracted",
+      "expected_value": null,
+      "source_reference": null
+    },
+    {
+      "field": "Invoice Number",
+      "category": "invoice",
+      "extracted_value": "INV-70700",
+      "status": "PASS",
+      "issue": "Valid",
+      "expected_value": null,
+      "source_reference": "p.1 \"Invoice Number: INV-70700\""
+    },
+    {
+      "field": "Invoice Date",
+      "category": "invoice",
+      "extracted_value": "2026-11-28",
+      "status": "PASS",
+      "issue": "Valid date",
+      "expected_value": null,
+      "source_reference": "p.1 \"Invoice Date: 2026-11-28\""
+    },
+    {
+      "field": "Due Date",
+      "category": "invoice",
+      "extracted_value": "2026-12-28",
+      "status": "PASS",
+      "issue": "Valid due date",
+      "expected_value": null,
+      "source_reference": "p.1 \"Due Date: 2026-12-28\""
+    },
+    {
+      "field": "Currency",
+      "category": "invoice",
+      "extracted_value": "USD",
+      "status": "PASS",
+      "issue": "Valid ISO currency",
+      "expected_value": null,
+      "source_reference": "p.1 \"Currency: USD\""
+    },
+    {
+      "field": "Vendor Name",
+      "category": "vendor",
+      "extracted_value": "Enterprise Systems Corp.",
+      "status": "PASS",
+      "issue": "Found",
+      "expected_value": null,
+      "source_reference": "p.1 \"Enterprise Systems Corp.\""
+    },
+    {
+      "field": "Vendor Tax ID",
+      "category": "vendor",
+      "extracted_value": "US-CA-9981234",
+      "status": "PASS",
+      "issue": "Detected",
+      "expected_value": null,
+      "source_reference": "p.1 \"Tax ID: US-CA-9981234\""
+    },
+    {
+      "field": "Customer Name",
+      "category": "customer",
+      "extracted_value": "Global FinTech Partners",
+      "status": "PASS",
+      "issue": "Found",
+      "expected_value": null,
+      "source_reference": "p.1 \"Bill To: Global FinTech Partners\""
+    },
+    {
+      "field": "Tax Amount",
+      "category": "financials",
+      "extracted_value": 250.0,
+      "status": "PASS",
+      "issue": "Calculation matches (10.0%)",
+      "expected_value": 250.0,
+      "source_reference": "p.2 \"Tax (10%): 250.00\""
+    },
+    {
+      "field": "Total Amount",
+      "category": "financials",
+      "extracted_value": 2650.0,
+      "status": "PASS",
+      "issue": "Calculation matches (subtotal + tax + shipping - discount)",
+      "expected_value": 2650.0,
+      "source_reference": "p.2 \"Total Amount: 2650.00\""
+    },
+    {
+      "field": "Line Item #1 Calculation",
+      "category": "line_items",
+      "extracted_value": 1200.0,
+      "status": "PASS",
+      "issue": "1.0 x 1200.00 matches line total",
+      "expected_value": 1200.0,
+      "source_reference": null
+    },
+    {
+      "field": "Line Item #2 Calculation",
+      "category": "line_items",
+      "extracted_value": 1000.0,
+      "status": "PASS",
+      "issue": "4.0 x 250.00 matches line total",
+      "expected_value": 1000.0,
+      "source_reference": null
+    },
+    {
+      "field": "Line Item #3 Calculation",
+      "category": "line_items",
+      "extracted_value": 300.0,
+      "status": "PASS",
+      "issue": "2.0 x 150.00 matches line total",
+      "expected_value": 300.0,
+      "source_reference": null
+    },
+    {
+      "field": "Subtotal",
+      "category": "financials",
+      "extracted_value": 2500.0,
+      "status": "PASS",
+      "issue": "Matches sum of line items",
+      "expected_value": 2500.0,
+      "source_reference": "p.2 \"Subtotal: 2500.00\""
+    },
+    {
+      "field": "Duplicate Check",
+      "category": "batch",
+      "extracted_value": "INV-70700",
+      "status": "PASS",
+      "issue": "Unique within batch",
+      "expected_value": null,
+      "source_reference": null
+    }
+  ],
+  "recommended_actions": [],
+  "summary": "All 15 validation checks passed."
+}

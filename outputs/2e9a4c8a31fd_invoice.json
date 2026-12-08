@@ -1,0 +1,138 @@
+{
+  "invoice": {
+    "invoice_number": "INV-80888",
+    "invoice_date": "2026-11-25",
+    "due_date": "2026-12-25",
+    "purchase_order_number": null,
+    "currency": "USD"
+  },
+  "vendor": {
+    "name": "Nova Design Studio",
+    "address": "18 Mercer St, New York, NY 10013",
+    "email": "hello@novadesign.example.com",
+    "phone": null,
+    "tax_id": "US-NY-610293"
+  },
+  "customer": {
+    "name": "Beacon Health Inc.",
+    "address": "400 Boylston St, Boston, MA 02116",
+    "tax_id": null
+  },
+  "financials": {
+    "subtotal": 1500.0,
+    "tax_rate": 8.0,
+    "tax_amount": 120.0,
+    "discount": null,
+    "shipping": null,
+    "total_amount": 1620.0,
+    "amount_due": null
+  },
+  "line_items": [
+    {
+      "description": "UX Redesign Sprint",
+      "quantity": 2.0,
+      "unit_price": 750.0,
+      "tax_rate": null,
+      "line_total": 1500.0
+    }
+  ],
+  "extraction_metadata": {
+    "source_file": "09_duplicate_invoice_a.pdf",
+    "ocr_engine": "RapidOCR (PaddleOCR-ONNX) + PyMuPDF Text",
+    "extraction_status": "completed",
+    "extraction_method": "rule_based",
+    "llm_provider": "rule_based",
+    "llm_model": "deterministic-layout-v1",
+    "page_count": 1,
+    "ocr_confidence": 99.5,
+    "extraction_confidence": 0.95,
+    "prompt_injection_detected": false,
+    "warnings": [],
+    "traceability": {
+      "invoice.invoice_number": {
+        "raw_value": "INV-80888",
+        "source_text": "Invoice Number: INV-80888",
+        "page": 1,
+        "confidence": 0.9
+      },
+      "invoice.invoice_date": {
+        "raw_value": "2026-11-25",
+        "source_text": "Invoice Date: 2026-11-25",
+        "page": 1,
+        "confidence": 0.88
+      },
+      "invoice.due_date": {
+        "raw_value": "2026-12-25",
+        "source_text": "Due Date: 2026-12-25",
+        "page": 1,
+        "confidence": 0.88
+      },
+      "invoice.currency": {
+        "raw_value": "USD",
+        "source_text": "Currency: USD",
+        "page": 1,
+        "confidence": 0.85
+      },
+      "vendor.name": {
+        "raw_value": "Nova Design Studio",
+        "source_text": "Nova Design Studio",
+        "page": 1,
+        "confidence": 0.8
+      },
+      "vendor.email": {
+        "raw_value": "hello@novadesign.example.com",
+        "source_text": "Email: hello@novadesign.example.com",
+        "page": 1,
+        "confidence": 0.92
+      },
+      "vendor.tax_id": {
+        "raw_value": "US-NY-610293",
+        "source_text": "Tax ID: US-NY-610293",
+        "page": 1,
+        "confidence": 0.85
+      },
+      "customer.name": {
+        "raw_value": "Beacon Health Inc.",
+        "source_text": "Bill To: Beacon Health Inc.",
+        "page": 1,
+        "confidence": 0.82
+      },
+      "customer.address": {
+        "raw_value": "400 Boylston St, Boston, MA 02116",
+        "source_text": "400 Boylston St, Boston, MA 02116",
+        "page": 1,
+        "confidence": 0.78
+      },
+      "vendor.address": {
+        "raw_value": "18 Mercer St, New York, NY 10013",
+        "source_text": "18 Mercer St, New York, NY 10013",
+        "page": 1,
+        "confidence": 0.75
+      },
+      "financials.subtotal": {
+        "raw_value": "1500.00",
+        "source_text": "Subtotal: 1500.00",
+        "page": 1,
+        "confidence": 0.9
+      },
+      "financials.tax_rate": {
+        "raw_value": "8",
+        "source_text": "Tax (8%): 120.00",
+        "page": 1,
+        "confidence": 0.88
+      },
+      "financials.tax_amount": {
+        "raw_value": "120.00",
+        "source_text": "Tax (8%): 120.00",
+        "page": 1,
+        "confidence": 0.9
+      },
+      "financials.total_amount": {
+        "raw_value": "1620.00",
+        "source_text": "Total Amount: 1620.00",
+        "page": 1,
+        "confidence": 0.9
+      }
+    }
+  }
+}

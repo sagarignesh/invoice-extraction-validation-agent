@@ -1,0 +1,25 @@
+Invoice Number: INV-60045
+Source File: 07_low_quality_image.png
+Overall Status: REVIEW REQUIRED
+Summary: Invoice requires manual review (1 review item(s), 1 warning(s)).
+
+Total Fields Checked: 11
+Passed: 9 | Warnings: 1 | Errors: 0 | Review Required: 1
+
+Field                    | Extracted Value          | Status           | Issue
+----------------------------------------------------------------------------------------------------
+OCR Quality              | 99.4%                    | PASS             | Readable text extracted
+Invoice Number           | INV-60045                | PASS             | Valid
+Invoice Date             | 2026-11-10               | PASS             | Valid date
+Currency                 | USD                      | PASS             | Valid ISO currency
+Vendor Name              | BlueWave Logistics       | PASS             | Found
+Vendor Tax ID            | Missing                  | WARNING          | Tax ID / GSTIN / VAT not detected
+Customer Name            | Pacific Imports Co.      | PASS             | Found
+Tax Amount               | 42.0                     | PASS             | Calculation matches (7.0%)
+Total Amount             | 642.0                    | PASS             | Calculation matches (subtotal + tax + shipping - discount)
+Line Items               | 0                        | REVIEW REQUIRED  | No line items were extracted
+Duplicate Check          | INV-60045                | PASS             | Unique within batch
+
+Recommended Corrections / Manual Review Actions:
+  1. Request or verify vendor Tax ID / VAT / GSTIN if required for compliance.
+  2. Review document table layout or manually verify line items.

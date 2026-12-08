@@ -1,0 +1,125 @@
+{
+  "invoice_id": "8d4ec978402a",
+  "invoice_number": "INV-60045",
+  "source_file": "07_low_quality_image.png",
+  "overall_status": "WARNING",
+  "fields_checked": 12,
+  "passed_count": 11,
+  "warning_count": 1,
+  "error_count": 0,
+  "review_required_count": 0,
+  "field_results": [
+    {
+      "field": "OCR Quality",
+      "category": "document",
+      "extracted_value": "99.2%",
+      "status": "PASS",
+      "issue": "Readable text extracted",
+      "expected_value": null,
+      "source_reference": null
+    },
+    {
+      "field": "Invoice Number",
+      "category": "invoice",
+      "extracted_value": "INV-60045",
+      "status": "PASS",
+      "issue": "Valid",
+      "expected_value": null,
+      "source_reference": "p.1 \"Invoice Number: INV-60045\""
+    },
+    {
+      "field": "Invoice Date",
+      "category": "invoice",
+      "extracted_value": "2026-11-10",
+      "status": "PASS",
+      "issue": "Valid date",
+      "expected_value": null,
+      "source_reference": "p.1 \"Invoice Date: 2026-11-10\""
+    },
+    {
+      "field": "Currency",
+      "category": "invoice",
+      "extracted_value": "USD",
+      "status": "PASS",
+      "issue": "Valid ISO currency",
+      "expected_value": null,
+      "source_reference": "p.1 \"Currency: USD\""
+    },
+    {
+      "field": "Vendor Name",
+      "category": "vendor",
+      "extracted_value": "BlueWave Logistics",
+      "status": "PASS",
+      "issue": "Found",
+      "expected_value": null,
+      "source_reference": "p.1 \"BlueWave Logistics\""
+    },
+    {
+      "field": "Vendor Tax ID",
+      "category": "vendor",
+      "extracted_value": null,
+      "status": "WARNING",
+      "issue": "Tax ID / GSTIN / VAT not detected",
+      "expected_value": null,
+      "source_reference": null
+    },
+    {
+      "field": "Customer Name",
+      "category": "customer",
+      "extracted_value": "Pacific Imports Co.",
+      "status": "PASS",
+      "issue": "Found",
+      "expected_value": null,
+      "source_reference": "p.1 \"Bill To: Pacific Imports Co.\""
+    },
+    {
+      "field": "Tax Amount",
+      "category": "financials",
+      "extracted_value": 42.0,
+      "status": "PASS",
+      "issue": "Calculation matches (7.0%)",
+      "expected_value": 42.0,
+      "source_reference": "p.1 \"Tax (7%): 42.00\""
+    },
+    {
+      "field": "Total Amount",
+      "category": "financials",
+      "extracted_value": 642.0,
+      "status": "PASS",
+      "issue": "Calculation matches (subtotal + tax + shipping - discount)",
+      "expected_value": 642.0,
+      "source_reference": "p.1 \"Total Amount: 642.00\""
+    },
+    {
+      "field": "Line Item #1 Calculation",
+      "category": "line_items",
+      "extracted_value": 600.0,
+      "status": "PASS",
+      "issue": "3.0 x 200.00 matches line total",
+      "expected_value": 600.0,
+      "source_reference": null
+    },
+    {
+      "field": "Subtotal",
+      "category": "financials",
+      "extracted_value": 600.0,
+      "status": "PASS",
+      "issue": "Matches sum of line items",
+      "expected_value": 600.0,
+      "source_reference": "p.1 \"Subtotal: 600.00\""
+    },
+    {
+      "field": "Duplicate Check",
+      "category": "batch",
+      "extracted_value": "INV-60045",
+      "status": "PASS",
+      "issue": "Unique within batch",
+      "expected_value": null,
+      "source_reference": null
+    }
+  ],
+  "recommended_actions": [
+    "Request or verify vendor Tax ID / VAT / GSTIN if required for compliance."
+  ],
+  "summary": "Invoice passed core checks with 1 warning(s)."
+}

@@ -1,0 +1,132 @@
+{
+  "invoice": {
+    "invoice_number": "INV-90512",
+    "invoice_date": "2026-11-29",
+    "due_date": "2026-12-29",
+    "purchase_order_number": null,
+    "currency": "USD"
+  },
+  "vendor": {
+    "name": "Orion Marketing Agency",
+    "address": "85 Broad St, New York, NY 10004",
+    "email": "billing@orionmkt.example.com",
+    "phone": null,
+    "tax_id": "US-NY-718291"
+  },
+  "customer": {
+    "name": "Sterling Foods Co.",
+    "address": "330 Wabash Ave, Chicago, IL 60611",
+    "tax_id": null
+  },
+  "financials": {
+    "subtotal": 900.0,
+    "tax_rate": 8.0,
+    "tax_amount": 72.0,
+    "discount": null,
+    "shipping": null,
+    "total_amount": null,
+    "amount_due": null
+  },
+  "line_items": [
+    {
+      "description": "Campaign Management",
+      "quantity": 1.0,
+      "unit_price": 900.0,
+      "tax_rate": null,
+      "line_total": 900.0
+    }
+  ],
+  "extraction_metadata": {
+    "source_file": "10_missing_total_amount.jpg",
+    "ocr_engine": "RapidOCR (PaddleOCR-ONNX)",
+    "extraction_status": "completed",
+    "extraction_method": "rule_based",
+    "llm_provider": "rule_based",
+    "llm_model": "deterministic-layout-v1",
+    "page_count": 1,
+    "ocr_confidence": 99.36,
+    "extraction_confidence": 0.84,
+    "prompt_injection_detected": false,
+    "warnings": [],
+    "traceability": {
+      "invoice.invoice_number": {
+        "raw_value": "INV-90512",
+        "source_text": "Invoice Number: INV-90512",
+        "page": 1,
+        "confidence": 0.9
+      },
+      "invoice.invoice_date": {
+        "raw_value": "2026-11-29",
+        "source_text": "Invoice Date: 2026-11-29",
+        "page": 1,
+        "confidence": 0.88
+      },
+      "invoice.due_date": {
+        "raw_value": "2026-12-29",
+        "source_text": "Due Date: 2026-12-29",
+        "page": 1,
+        "confidence": 0.88
+      },
+      "invoice.currency": {
+        "raw_value": "USD",
+        "source_text": "Currency: USD",
+        "page": 1,
+        "confidence": 0.85
+      },
+      "vendor.name": {
+        "raw_value": "Orion Marketing Agency",
+        "source_text": "Orion Marketing Agency",
+        "page": 1,
+        "confidence": 0.8
+      },
+      "vendor.email": {
+        "raw_value": "billing@orionmkt.example.com",
+        "source_text": "Email: billing@orionmkt.example.com",
+        "page": 1,
+        "confidence": 0.92
+      },
+      "vendor.tax_id": {
+        "raw_value": "US-NY-718291",
+        "source_text": "Tax ID: US-NY-718291",
+        "page": 1,
+        "confidence": 0.85
+      },
+      "customer.name": {
+        "raw_value": "Sterling Foods Co.",
+        "source_text": "Bill To: Sterling Foods Co.",
+        "page": 1,
+        "confidence": 0.82
+      },
+      "customer.address": {
+        "raw_value": "330 Wabash Ave, Chicago, IL 60611",
+        "source_text": "330 Wabash Ave, Chicago, IL 60611",
+        "page": 1,
+        "confidence": 0.78
+      },
+      "vendor.address": {
+        "raw_value": "85 Broad St, New York, NY 10004",
+        "source_text": "85 Broad St, New York, NY 10004",
+        "page": 1,
+        "confidence": 0.75
+      },
+      "financials.subtotal": {
+        "raw_value": "900.00",
+        "source_text": "Subtotal: 900.00",
+        "page": 1,
+        "confidence": 0.9
+      },
+      "financials.tax_rate": {
+        "raw_value": "8",
+        "source_text": "Tax (8%): 72.00",
+        "page": 1,
+        "confidence": 0.88
+      },
+      "financials.tax_amount": {
+        "raw_value": "72.00",
+        "source_text": "Tax (8%): 72.00",
+        "page": 1,
+        "confidence": 0.9
+      }
+    }
+  }
+}

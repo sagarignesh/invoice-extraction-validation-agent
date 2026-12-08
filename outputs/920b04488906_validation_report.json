@@ -1,0 +1,144 @@
+{
+  "invoice_id": "920b04488906",
+  "invoice_number": "INV-20410",
+  "source_file": "03_missing_vendor_info.pdf",
+  "overall_status": "WARNING",
+  "fields_checked": 14,
+  "passed_count": 12,
+  "warning_count": 2,
+  "error_count": 0,
+  "review_required_count": 0,
+  "field_results": [
+    {
+      "field": "OCR Quality",
+      "category": "document",
+      "extracted_value": "99.4%",
+      "status": "PASS",
+      "issue": "Readable text extracted",
+      "expected_value": null,
+      "source_reference": null
+    },
+    {
+      "field": "Invoice Number",
+      "category": "invoice",
+      "extracted_value": "INV-20410",
+      "status": "PASS",
+      "issue": "Valid",
+      "expected_value": null,
+      "source_reference": "p.1 \"Invoice Number: INV-20410\""
+    },
+    {
+      "field": "Invoice Date",
+      "category": "invoice",
+      "extracted_value": "2026-11-20",
+      "status": "PASS",
+      "issue": "Valid date",
+      "expected_value": null,
+      "source_reference": "p.1 \"Invoice Date: 2026-11-20\""
+    },
+    {
+      "field": "Due Date",
+      "category": "invoice",
+      "extracted_value": "2026-12-20",
+      "status": "PASS",
+      "issue": "Valid due date",
+      "expected_value": null,
+      "source_reference": "p.1 \"Due Date: 2026-12-20\""
+    },
+    {
+      "field": "Currency",
+      "category": "invoice",
+      "extracted_value": "USD",
+      "status": "PASS",
+      "issue": "Valid ISO currency",
+      "expected_value": null,
+      "source_reference": "p.1 \"Currency: USD\""
+    },
+    {
+      "field": "Vendor Name",
+      "category": "vendor",
+      "extracted_value": "Currency: USD",
+      "status": "PASS",
+      "issue": "Found",
+      "expected_value": null,
+      "source_reference": "p.1 \"Currency: USD\""
+    },
+    {
+      "field": "Vendor Contact",
+      "category": "vendor",
+      "extracted_value": null,
+      "status": "WARNING",
+      "issue": "Missing vendor contact details (address, email, and phone all absent)",
+      "expected_value": null,
+      "source_reference": null
+    },
+    {
+      "field": "Vendor Tax ID",
+      "category": "vendor",
+      "extracted_value": null,
+      "status": "WARNING",
+      "issue": "Tax ID / GSTIN / VAT not detected",
+      "expected_value": null,
+      "source_reference": null
+    },
+    {
+      "field": "Customer Name",
+      "category": "customer",
+      "extracted_value": "Northstar Logistics",
+      "status": "PASS",
+      "issue": "Found",
+      "expected_value": null,
+      "source_reference": "p.1 \"Bill To: Northstar Logistics\""
+    },
+    {
+      "field": "Tax Amount",
+      "category": "financials",
+      "extracted_value": 30.0,
+      "status": "PASS",
+      "issue": "Calculation matches (5.0%)",
+      "expected_value": 30.0,
+      "source_reference": "p.1 \"Tax (5%): 30.00\""
+    },
+    {
+      "field": "Total Amount",
+      "category": "financials",
+      "extracted_value": 630.0,
+      "status": "PASS",
+      "issue": "Calculation matches (subtotal + tax + shipping - discount)",
+      "expected_value": 630.0,
+      "source_reference": "p.1 \"Total Amount: 630.00\""
+    },
+    {
+      "field": "Line Item #1 Calculation",
+      "category": "line_items",
+      "extracted_value": 600.0,
+      "status": "PASS",
+      "issue": "4.0 x 150.00 matches line total",
+      "expected_value": 600.0,
+      "source_reference": null
+    },
+    {
+      "field": "Subtotal",
+      "category": "financials",
+      "extracted_value": 600.0,
+      "status": "PASS",
+      "issue": "Matches sum of line items",
+      "expected_value": 600.0,
+      "source_reference": "p.1 \"Subtotal: 600.00\""
+    },
+    {
+      "field": "Duplicate Check",
+      "category": "batch",
+      "extracted_value": "INV-20410",
+      "status": "PASS",
+      "issue": "Unique within batch",
+      "expected_value": null,
+      "source_reference": null
+    }
+  ],
+  "recommended_actions": [
+    "Verify vendor master record and contact information.",
+    "Request or verify vendor Tax ID / VAT / GSTIN if required for compliance."
+  ],
+  "summary": "Invoice passed core checks with 2 warning(s)."
+}

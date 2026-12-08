@@ -1,0 +1,24 @@
+Invoice Number: INV-10025
+Source File: 01_complete_invoice.pdf
+Overall Status: PASS
+Summary: All 14 validation checks passed.
+
+Total Fields Checked: 14
+Passed: 14 | Warnings: 0 | Errors: 0 | Review Required: 0
+
+Field                    | Extracted Value          | Status           | Issue
+----------------------------------------------------------------------------------------------------
+OCR Quality              | 99.5%                    | PASS             | Readable text extracted
+Invoice Number           | INV-10025                | PASS             | Valid
+Invoice Date             | 2026-12-01               | PASS             | Valid date
+Due Date                 | 2026-12-31               | PASS             | Valid due date
+Currency                 | USD                      | PASS             | Valid ISO currency
+Vendor Name              | ABC Technologies Inc.    | PASS             | Found
+Vendor Tax ID            | US-EIN-94-3829102        | PASS             | Detected
+Customer Name            | XYZ Corporation          | PASS             | Found
+Tax Amount               | 100.0                    | PASS             | Calculation matches (8.0%)
+Total Amount             | 1350.0                   | PASS             | Calculation matches (subtotal + tax + shipping - discount)
+Line Item #1 Calculation | 1000.0                   | PASS             | 2.0 x 500.00 matches line total
+Line Item #2 Calculation | 250.0                    | PASS             | 1.0 x 250.00 matches line total
+Subtotal                 | 1250.0                   | PASS             | Matches sum of line items
+Duplicate Check          | INV-10025                | PASS             | Unique within batch

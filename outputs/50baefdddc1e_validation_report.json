@@ -1,0 +1,125 @@
+{
+  "invoice_id": "50baefdddc1e",
+  "invoice_number": null,
+  "source_file": "02_missing_invoice_number.pdf",
+  "overall_status": "ERROR",
+  "fields_checked": 12,
+  "passed_count": 11,
+  "warning_count": 0,
+  "error_count": 1,
+  "review_required_count": 0,
+  "field_results": [
+    {
+      "field": "OCR Quality",
+      "category": "document",
+      "extracted_value": "99.5%",
+      "status": "PASS",
+      "issue": "Readable text extracted",
+      "expected_value": null,
+      "source_reference": null
+    },
+    {
+      "field": "Invoice Number",
+      "category": "invoice",
+      "extracted_value": null,
+      "status": "ERROR",
+      "issue": "Missing invoice number",
+      "expected_value": null,
+      "source_reference": null
+    },
+    {
+      "field": "Invoice Date",
+      "category": "invoice",
+      "extracted_value": "2026-11-15",
+      "status": "PASS",
+      "issue": "Valid date",
+      "expected_value": null,
+      "source_reference": "p.1 \"Invoice Date: 2026-11-15\""
+    },
+    {
+      "field": "Due Date",
+      "category": "invoice",
+      "extracted_value": "2026-12-15",
+      "status": "PASS",
+      "issue": "Valid due date",
+      "expected_value": null,
+      "source_reference": "p.1 \"Due Date: 2026-12-15\""
+    },
+    {
+      "field": "Currency",
+      "category": "invoice",
+      "extracted_value": "USD",
+      "status": "PASS",
+      "issue": "Valid ISO currency",
+      "expected_value": null,
+      "source_reference": "p.1 \"Currency: USD\""
+    },
+    {
+      "field": "Vendor Name",
+      "category": "vendor",
+      "extracted_value": "Apex Cloud Solutions",
+      "status": "PASS",
+      "issue": "Found",
+      "expected_value": null,
+      "source_reference": "p.1 \"Apex Cloud Solutions\""
+    },
+    {
+      "field": "Vendor Tax ID",
+      "category": "vendor",
+      "extracted_value": "US-WA-778812",
+      "status": "PASS",
+      "issue": "Detected",
+      "expected_value": null,
+      "source_reference": "p.1 \"Tax ID: US-WA-778812\""
+    },
+    {
+      "field": "Customer Name",
+      "category": "customer",
+      "extracted_value": "Meridian Retail LLC",
+      "status": "PASS",
+      "issue": "Found",
+      "expected_value": null,
+      "source_reference": "p.1 \"Bill To: Meridian Retail LLC\""
+    },
+    {
+      "field": "Tax Amount",
+      "category": "financials",
+      "extracted_value": 30.0,
+      "status": "PASS",
+      "issue": "Calculation matches (10.0%)",
+      "expected_value": 30.0,
+      "source_reference": "p.1 \"Tax (10%): 30.00\""
+    },
+    {
+      "field": "Total Amount",
+      "category": "financials",
+      "extracted_value": 330.0,
+      "status": "PASS",
+      "issue": "Calculation matches (subtotal + tax + shipping - discount)",
+      "expected_value": 330.0,
+      "source_reference": "p.1 \"Total Amount: 330.00\""
+    },
+    {
+      "field": "Line Item #1 Calculation",
+      "category": "line_items",
+      "extracted_value": 300.0,
+      "status": "PASS",
+      "issue": "3.0 x 100.00 matches line total",
+      "expected_value": 300.0,
+      "source_reference": null
+    },
+    {
+      "field": "Subtotal",
+      "category": "financials",
+      "extracted_value": 300.0,
+      "status": "PASS",
+      "issue": "Matches sum of line items",
+      "expected_value": 300.0,
+      "source_reference": "p.1 \"Subtotal: 300.00\""
+    }
+  ],
+  "recommended_actions": [
+    "Enter or verify the invoice number from the source document."
+  ],
+  "summary": "Invoice failed validation with 1 error(s) and 0 warning(s)."
+}

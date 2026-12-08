@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Invoice Extraction &amp; Validation Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">AI</div>
+        <div>
+          <h1>Invoice Extraction &amp; Validation Agent</h1>
+          <p class="subtitle">Modular OCR &bull; Configurable LLM Extraction &bull; Independent Decimal Auditing</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div id="systemStatusPill" class="status-pill">Checking backend...</div>
+        <button id="toggleSettingsBtn" class="btn btn-secondary" type="button">Engine Settings</button>
+        <button id="clearSessionBtn" class="btn btn-ghost" type="button">Clear Session</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Engine Settings Drawer -->
+    <section id="settingsPanel" class="card settings-panel hidden">
+      <div class="card-header">
+        <h2>Pipeline &amp; Validation Configuration</h2>
+        <button id="closeSettingsBtn" class="btn btn-ghost btn-sm" type="button">Close</button>
+      </div>
+      <div class="settings-grid">
+        <div class="form-group">
+          <label for="ocrEngineSelect">OCR Engine</label>
+          <select id="ocrEngineSelect">
+            <option value="auto">Auto (Best Available)</option>
+            <option value="rapidocr">RapidOCR (PaddleOCR ONNX)</option>
+            <option value="tesseract">Tesseract OCR</option>
+            <option value="easyocr">EasyOCR</option>
+          </select>
+          <small id="ocrAvailabilityHint" class="hint"></small>
+        </div>
+        <div class="form-group">
+          <label for="llmProviderSelect">Extraction Provider</label>
+          <select id="llmProviderSelect">
+            <option value="ollama">Local LLM (Ollama)</option>
+            <option value="openai">OpenAI / Compatible API</option>
+            <option value="gemini">Google Gemini API</option>
+            <option value="rule_based">Deterministic Rule-Based NLP</option>
+          </select>
+          <small id="llmAvailabilityHint" class="hint"></small>
+        </div>
+        <div class="form-group">
+          <label for="llmModelInput">LLM Model</label>
+          <input id="llmModelInput" type="text" placeholder="e.g. qwen2.5:7b-instruct or gpt-4o-mini" />
+          <small class="hint">Falls back to deterministic layout extraction if LLM is unreachable.</small>
+        </div>
+        <div class="form-group">
+          <label for="toleranceInput">Rounding Tolerance</label>
+          <input id="toleranceInput" type="number" step="0.01" min="0" max="5" value="0.05" />
+          <small class="hint">Max difference treated as rounding vs calculation error.</small>
+        </div>
+        <div class="form-group checkbox-group">
+          <label class="checkbox-label">
+            <input id="requireTaxIdCheckbox" type="checkbox" />
+            <span>Require Vendor Tax ID / GSTIN / VAT (flag missing as ERROR)</span>
+          </label>
+        </div>
+        <div class="form-group settings-save-wrap">
+          <button id="saveSettingsBtn" class="btn btn-primary" type="button">Apply Settings</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dashboard KPI Cards -->
+    <section class="dashboard-grid" aria-label="Invoice Processing Summary">
+      <div class="kpi-card">
+        <span class="kpi-label">Total Invoices Processed</span>
+        <span id="kpiTotal" class="kpi-value">0</span>
+      </div>
+      <div class="kpi-card kpi-valid">
+        <span class="kpi-label">Valid Invoices (PASS)</span>
+        <span id="kpiValid" class="kpi-value">0</span>
+      </div>
+      <div class="kpi-card kpi-review">
+        <span class="kpi-label">Requiring Review</span>
+        <span id="kpiReview" class="kpi-value">0</span>
+      </div>
+      <div class="kpi-card kpi-invalid">
+        <span class="kpi-label">Invalid Invoices (ERROR)</span>
+        <span id="kpiInvalid" class="kpi-value">0</span>
+      </div>
+    </section>
+
+    <!-- Upload + Real-Time Processing Section -->
+    <section class="workspace-top-grid">
+      <!-- Upload Section -->
+      <div class="card upload-card">
+        <div class="card-header">
+          <h2>1. Upload Invoices</h2>
+          <button id="runSamplesBtn" class="btn btn-secondary btn-sm" type="button">Load &amp; Test Sample Batch</button>
+        </div>
+
+        <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="Drop PDF or image invoices here">
+          <input id="fileInput" type="file" accept=".pdf,.jpg,.jpeg,.png" multiple hidden />
+          <div class="drop-zone-icon">📄</div>
+          <p class="drop-title">Drag &amp; drop invoice files here</p>
+          <p class="drop-sub">Supports PDF (single &amp; multi-page), JPG, JPEG, PNG &bull; Multiple files supported</p>
+          <button id="browseBtn" class="btn btn-primary" type="button">Browse Files</button>
+        </div>
+
+        <div id="queuedFilesContainer" class="queued-container hidden">
+          <div class="queued-header">
+            <span id="queuedCountLabel">0 files selected</span>
+            <div class="queued-actions">
+              <button id="clearQueueBtn" class="btn btn-ghost btn-sm" type="button">Clear</button>
+              <button id="processBtn" class="btn btn-primary btn-sm" type="button">Extract &amp; Validate</button>
+            </div>
+          </div>
+          <div id="queuedPreviewGrid" class="queued-preview-grid"></div>
+        </div>
+      </div>
+
+      <!-- Real-time Processing Section -->
+      <div class="card processing-card">
+        <div class="card-header">
+          <h2>2. Real-Time Pipeline Stages</h2>
+          <span id="processingBadge" class="badge badge-neutral">Idle</span>
+        </div>
+        <ol id="stageStepper" class="stage-stepper">
+          <li data-stage="Document uploaded" class="stage-item"><span class="stage-dot"></span><span>Document uploaded</span></li>
+          <li data-stage="OCR processing" class="stage-item"><span class="stage-dot"></span><span>OCR processing</span></li>
+          <li data-stage="Text extraction" class="stage-item"><span class="stage-dot"></span><span>Text extraction</span></li>
+          <li data-stage="AI information extraction" class="stage-item"><span class="stage-dot"></span><span>AI information extraction</span></li>
+          <li data-stage="Validation" class="stage-item"><span class="stage-dot"></span><span>Validation</span></li>
+          <li data-stage="Results generated" class="stage-item"><span class="stage-dot"></span><span>Results generated</span></li>
+        </ol>
+        <div id="stageLog" class="stage-log">
+          <p class="muted">Upload one or more invoices or run the sample batch to inspect live extraction stages.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results & Export Section -->
+    <section id="resultsSection" class="card results-section hidden">
+      <div class="card-header results-header">
+        <div>
+          <h2>3. Extracted Data &amp; Validation Results</h2>
+          <p class="muted">Inspect extracted fields, audit financial math, compare against the original document, and export outputs.</p>
+        </div>
+        <div class="export-toolbar">
+          <button id="downloadCsvBtn" class="btn btn-secondary" type="button">Download Batch CSV</button>
+          <button id="downloadJsonBtn" class="btn btn-primary" type="button">Download JSON</button>
+          <button id="downloadReportTxtBtn" class="btn btn-secondary" type="button">Validation Report (.txt)</button>
+          <button id="downloadReportJsonBtn" class="btn btn-ghost" type="button">Report (.json)</button>
+        </div>
+      </div>
+
+      <!-- Batch Selector Strip -->
+      <div id="batchTabs" class="batch-tabs"></div>
+
+      <!-- Selected Invoice Banner -->
+      <div id="invoiceBanner" class="invoice-banner"></div>
+
+      <!-- Split View: Original Document Preview + Extracted Fields -->
+      <div class="split-view">
+        <div class="preview-pane">
+          <div class="pane-header">
+            <h3>Original Invoice</h3>
+            <div class="pane-controls">
+              <button id="prevPageBtn" class="btn btn-ghost btn-sm" type="button">&larr; Prev</button>
+              <span id="pageIndicator" class="page-indicator">Page 1 / 1</span>
+              <button id="nextPageBtn" class="btn btn-ghost btn-sm" type="button">Next &rarr;</button>
+              <button id="toggleOcrTextBtn" class="btn btn-secondary btn-sm" type="button">View OCR Text</button>
+            </div>
+          </div>
+          <div id="imagePreviewWrap" class="image-preview-wrap">
+            <img id="invoicePreviewImg" alt="Uploaded invoice page preview" />
+          </div>
+          <pre id="ocrTextBox" class="ocr-text-box hidden"></pre>
+        </div>
+
+        <div class="details-pane">
+          <div class="tab-bar">
+            <button class="tab-btn active" data-tab="fieldsTab" type="button">Extracted Fields</button>
+            <button class="tab-btn" data-tab="validationTab" type="button">Validation Report</button>
+            <button class="tab-btn" data-tab="jsonTab" type="button">Structured JSON</button>
+          </div>
+
+          <div id="fieldsTab" class="tab-content active">
+            <div id="extractedFieldsContainer"></div>
+          </div>
+
+          <div id="validationTab" class="tab-content">
+            <div id="validationSummaryContainer"></div>
+          </div>
+
+          <div id="jsonTab" class="tab-content">
+            <div class="json-toolbar">
+              <span class="muted">Validated against StandardizedInvoice Pydantic schema</span>
+              <button id="copyJsonBtn" class="btn btn-secondary btn-sm" type="button">Copy JSON</button>
+            </div>
+            <pre id="jsonCodeBlock" class="json-code-block"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>

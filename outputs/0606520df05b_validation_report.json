@@ -1,0 +1,134 @@
+{
+  "invoice_id": "0606520df05b",
+  "invoice_number": "INV-30991",
+  "source_file": "04_incorrect_tax_calculation.pdf",
+  "overall_status": "ERROR",
+  "fields_checked": 13,
+  "passed_count": 12,
+  "warning_count": 0,
+  "error_count": 1,
+  "review_required_count": 0,
+  "field_results": [
+    {
+      "field": "OCR Quality",
+      "category": "document",
+      "extracted_value": "99.5%",
+      "status": "PASS",
+      "issue": "Readable text extracted",
+      "expected_value": null,
+      "source_reference": null
+    },
+    {
+      "field": "Invoice Number",
+      "category": "invoice",
+      "extracted_value": "INV-30991",
+      "status": "PASS",
+      "issue": "Valid",
+      "expected_value": null,
+      "source_reference": "p.1 \"Invoice Number: INV-30991\""
+    },
+    {
+      "field": "Invoice Date",
+      "category": "invoice",
+      "extracted_value": "2026-11-22",
+      "status": "PASS",
+      "issue": "Valid date",
+      "expected_value": null,
+      "source_reference": "p.1 \"Invoice Date: 2026-11-22\""
+    },
+    {
+      "field": "Due Date",
+      "category": "invoice",
+      "extracted_value": "2026-12-22",
+      "status": "PASS",
+      "issue": "Valid due date",
+      "expected_value": null,
+      "source_reference": "p.1 \"Due Date: 2026-12-22\""
+    },
+    {
+      "field": "Currency",
+      "category": "invoice",
+      "extracted_value": "GBP",
+      "status": "PASS",
+      "issue": "Valid ISO currency",
+      "expected_value": null,
+      "source_reference": "p.1 \"Currency: GBP\""
+    },
+    {
+      "field": "Vendor Name",
+      "category": "vendor",
+      "extracted_value": "Vertex Analytics Ltd",
+      "status": "PASS",
+      "issue": "Found",
+      "expected_value": null,
+      "source_reference": "p.1 \"Vertex Analytics Ltd\""
+    },
+    {
+      "field": "Vendor Tax ID",
+      "category": "vendor",
+      "extracted_value": "GB992817263",
+      "status": "PASS",
+      "issue": "Detected",
+      "expected_value": null,
+      "source_reference": "p.1 \"VAT Number: GB992817263\""
+    },
+    {
+      "field": "Customer Name",
+      "category": "customer",
+      "extracted_value": "Thames Media Group",
+      "status": "PASS",
+      "issue": "Found",
+      "expected_value": null,
+      "source_reference": "p.1 \"Bill To: Thames Media Group\""
+    },
+    {
+      "field": "Tax Amount",
+      "category": "financials",
+      "extracted_value": 120.0,
+      "status": "ERROR",
+      "issue": "Incorrect tax calculation: expected 200.00 at 20.0%, found 120.00 (diff 80.00)",
+      "expected_value": 200.0,
+      "source_reference": "p.1 \"Tax (20%): 120.00\""
+    },
+    {
+      "field": "Total Amount",
+      "category": "financials",
+      "extracted_value": 1120.0,
+      "status": "PASS",
+      "issue": "Calculation matches (subtotal + tax + shipping - discount)",
+      "expected_value": 1120.0,
+      "source_reference": "p.1 \"Total Amount: 1120.00\""
+    },
+    {
+      "field": "Line Item #1 Calculation",
+      "category": "line_items",
+      "extracted_value": 1000.0,
+      "status": "PASS",
+      "issue": "5.0 x 200.00 matches line total",
+      "expected_value": 1000.0,
+      "source_reference": null
+    },
+    {
+      "field": "Subtotal",
+      "category": "financials",
+      "extracted_value": 1000.0,
+      "status": "PASS",
+      "issue": "Matches sum of line items",
+      "expected_value": 1000.0,
+      "source_reference": "p.1 \"Subtotal: 1000.00\""
+    },
+    {
+      "field": "Duplicate Check",
+      "category": "batch",
+      "extracted_value": "INV-30991",
+      "status": "PASS",
+      "issue": "Unique within batch",
+      "expected_value": null,
+      "source_reference": null
+    }
+  ],
+  "recommended_actions": [
+    "Recalculate tax: expected 200.00 instead of 120.00."
+  ],
+  "summary": "Invoice failed validation with 1 error(s) and 0 warning(s)."
+}

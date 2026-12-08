@@ -1,0 +1,141 @@
+{
+  "invoice_id": "1e1709f02a8b",
+  "invoice_number": "INV-50820",
+  "source_file": "06_scanned_invoice.pdf",
+  "overall_status": "PASS",
+  "fields_checked": 14,
+  "passed_count": 14,
+  "warning_count": 0,
+  "error_count": 0,
+  "review_required_count": 0,
+  "field_results": [
+    {
+      "field": "OCR Quality",
+      "category": "document",
+      "extracted_value": "99.5%",
+      "status": "PASS",
+      "issue": "Readable text extracted",
+      "expected_value": null,
+      "source_reference": null
+    },
+    {
+      "field": "Invoice Number",
+      "category": "invoice",
+      "extracted_value": "INV-50820",
+      "status": "PASS",
+      "issue": "Valid",
+      "expected_value": null,
+      "source_reference": "p.1 \"Invoice Number: INV-50820\""
+    },
+    {
+      "field": "Invoice Date",
+      "category": "invoice",
+      "extracted_value": "2026-11-18",
+      "status": "PASS",
+      "issue": "Valid date",
+      "expected_value": null,
+      "source_reference": "p.1 \"Invoice Date: 2026-11-18\""
+    },
+    {
+      "field": "Due Date",
+      "category": "invoice",
+      "extracted_value": "2026-12-18",
+      "status": "PASS",
+      "issue": "Valid due date",
+      "expected_value": null,
+      "source_reference": "p.1 \"Due Date: 2026-12-18\""
+    },
+    {
+      "field": "Currency",
+      "category": "invoice",
+      "extracted_value": "USD",
+      "status": "PASS",
+      "issue": "Valid ISO currency",
+      "expected_value": null,
+      "source_reference": "p.1 \"Currency: USD\""
+    },
+    {
+      "field": "Vendor Name",
+      "category": "vendor",
+      "extracted_value": "Summit Hardware Supply",
+      "status": "PASS",
+      "issue": "Found",
+      "expected_value": null,
+      "source_reference": "p.1 \"Summit Hardware Supply\""
+    },
+    {
+      "field": "Vendor Tax ID",
+      "category": "vendor",
+      "extracted_value": "US-CO-442190",
+      "status": "PASS",
+      "issue": "Detected",
+      "expected_value": null,
+      "source_reference": "p.1 \"Tax ID: US-CO-442190\""
+    },
+    {
+      "field": "Customer Name",
+      "category": "customer",
+      "extracted_value": "FrontRange Builders",
+      "status": "PASS",
+      "issue": "Found",
+      "expected_value": null,
+      "source_reference": "p.1 \"Bill To: FrontRange Builders\""
+    },
+    {
+      "field": "Tax Amount",
+      "category": "financials",
+      "extracted_value": 44.0,
+      "status": "PASS",
+      "issue": "Calculation matches (8.0%)",
+      "expected_value": 44.0,
+      "source_reference": "p.1 \"Tax (8%): 44.00\""
+    },
+    {
+      "field": "Total Amount",
+      "category": "financials",
+      "extracted_value": 594.0,
+      "status": "PASS",
+      "issue": "Calculation matches (subtotal + tax + shipping - discount)",
+      "expected_value": 594.0,
+      "source_reference": "p.1 \"Total Amount: 594.00\""
+    },
+    {
+      "field": "Line Item #1 Calculation",
+      "category": "line_items",
+      "extracted_value": 450.0,
+      "status": "PASS",
+      "issue": "10.0 x 45.00 matches line total",
+      "expected_value": 450.0,
+      "source_reference": null
+    },
+    {
+      "field": "Line Item #2 Calculation",
+      "category": "line_items",
+      "extracted_value": 100.0,
+      "status": "PASS",
+      "issue": "5.0 x 20.00 matches line total",
+      "expected_value": 100.0,
+      "source_reference": null
+    },
+    {
+      "field": "Subtotal",
+      "category": "financials",
+      "extracted_value": 550.0,
+      "status": "PASS",
+      "issue": "Matches sum of line items",
+      "expected_value": 550.0,
+      "source_reference": "p.1 \"Subtotal: 550.00\""
+    },
+    {
+      "field": "Duplicate Check",
+      "category": "batch",
+      "extracted_value": "INV-50820",
+      "status": "PASS",
+      "issue": "Unique within batch",
+      "expected_value": null,
+      "source_reference": null
+    }
+  ],
+  "recommended_actions": [],
+  "summary": "All 14 validation checks passed."
+}

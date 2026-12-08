@@ -1,0 +1,25 @@
+Invoice Number: Missing
+Source File: 02_missing_invoice_number.pdf
+Overall Status: ERROR
+Summary: Invoice failed validation with 1 error(s) and 0 warning(s).
+
+Total Fields Checked: 12
+Passed: 11 | Warnings: 0 | Errors: 1 | Review Required: 0
+
+Field                    | Extracted Value          | Status           | Issue
+----------------------------------------------------------------------------------------------------
+OCR Quality              | 99.7%                    | PASS             | Readable text extracted
+Invoice Number           | Missing                  | ERROR            | Missing invoice number
+Invoice Date             | 2026-11-15               | PASS             | Valid date
+Due Date                 | 2026-12-15               | PASS             | Valid due date
+Currency                 | USD                      | PASS             | Valid ISO currency
+Vendor Name              | Apex Cloud Solutions     | PASS             | Found
+Vendor Tax ID            | US-WA-778812             | PASS             | Detected
+Customer Name            | Meridian Retail LLC      | PASS             | Found
+Tax Amount               | 30.0                     | PASS             | Calculation matches (10.0%)
+Total Amount             | 330.0                    | PASS             | Calculation matches (subtotal + tax + shipping - discount)
+Line Item #1 Calculation | 300.0                    | PASS             | 3.0 x 100.00 matches line total
+Subtotal                 | 300.0                    | PASS             | Matches sum of line items
+
+Recommended Corrections / Manual Review Actions:
+  1. Enter or verify the invoice number from the source document.

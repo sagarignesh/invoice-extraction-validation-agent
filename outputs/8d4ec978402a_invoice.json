@@ -1,0 +1,128 @@
+{
+  "invoice": {
+    "invoice_number": "INV-60045",
+    "invoice_date": "2026-11-10",
+    "due_date": null,
+    "purchase_order_number": null,
+    "currency": "USD"
+  },
+  "vendor": {
+    "name": "BlueWave Logistics",
+    "address": "77 Pier Ave, San Diego, CA 92101",
+    "email": "billing@bluewave.example.com",
+    "phone": null,
+    "tax_id": null
+  },
+  "customer": {
+    "name": "Pacific Imports Co.",
+    "address": "19 Harbor Way, Long Beach, CA 90802",
+    "tax_id": null
+  },
+  "financials": {
+    "subtotal": 600.0,
+    "tax_rate": 7.0,
+    "tax_amount": 42.0,
+    "discount": null,
+    "shipping": null,
+    "total_amount": 642.0,
+    "amount_due": null
+  },
+  "line_items": [
+    {
+      "description": "Freight Handling",
+      "quantity": 3.0,
+      "unit_price": 200.0,
+      "tax_rate": null,
+      "line_total": 600.0
+    }
+  ],
+  "extraction_metadata": {
+    "source_file": "07_low_quality_image.png",
+    "ocr_engine": "RapidOCR (PaddleOCR-ONNX)",
+    "extraction_status": "completed",
+    "extraction_method": "rule_based",
+    "llm_provider": "rule_based",
+    "llm_model": "deterministic-layout-v1",
+    "page_count": 1,
+    "ocr_confidence": 99.23,
+    "extraction_confidence": 0.94,
+    "prompt_injection_detected": false,
+    "warnings": [
+      "Image appears blurry or low-contrast (sharpness=20.0)."
+    ],
+    "traceability": {
+      "invoice.invoice_number": {
+        "raw_value": "INV-60045",
+        "source_text": "Invoice Number: INV-60045",
+        "page": 1,
+        "confidence": 0.9
+      },
+      "invoice.invoice_date": {
+        "raw_value": "2026-11-10",
+        "source_text": "Invoice Date: 2026-11-10",
+        "page": 1,
+        "confidence": 0.88
+      },
+      "invoice.currency": {
+        "raw_value": "USD",
+        "source_text": "Currency: USD",
+        "page": 1,
+        "confidence": 0.85
+      },
+      "vendor.name": {
+        "raw_value": "BlueWave Logistics",
+        "source_text": "BlueWave Logistics",
+        "page": 1,
+        "confidence": 0.8
+      },
+      "vendor.email": {
+        "raw_value": "billing@bluewave.example.com",
+        "source_text": "Email: billing@bluewave.example.com",
+        "page": 1,
+        "confidence": 0.92
+      },
+      "customer.name": {
+        "raw_value": "Pacific Imports Co.",
+        "source_text": "Bill To: Pacific Imports Co.",
+        "page": 1,
+        "confidence": 0.82
+      },
+      "customer.address": {
+        "raw_value": "19 Harbor Way, Long Beach, CA 90802",
+        "source_text": "19 Harbor Way, Long Beach, CA 90802",
+        "page": 1,
+        "confidence": 0.78
+      },
+      "vendor.address": {
+        "raw_value": "77 Pier Ave, San Diego, CA 92101",
+        "source_text": "77 Pier Ave, San Diego, CA 92101",
+        "page": 1,
+        "confidence": 0.75
+      },
+      "financials.subtotal": {
+        "raw_value": "600.00",
+        "source_text": "Subtotal: 600.00",
+        "page": 1,
+        "confidence": 0.9
+      },
+      "financials.tax_rate": {
+        "raw_value": "7",
+        "source_text": "Tax (7%): 42.00",
+        "page": 1,
+        "confidence": 0.88
+      },
+      "financials.tax_amount": {
+        "raw_value": "42.00",
+        "source_text": "Tax (7%): 42.00",
+        "page": 1,
+        "confidence": 0.9
+      },
+      "financials.total_amount": {
+        "raw_value": "642.00",
+        "source_text": "Total Amount: 642.00",
+        "page": 1,
+        "confidence": 0.9
+      }
+    }
+  }
+}

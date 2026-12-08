@@ -1,0 +1,132 @@
+{
+  "invoice": {
+    "invoice_number": null,
+    "invoice_date": "2026-11-15",
+    "due_date": "2026-12-15",
+    "purchase_order_number": null,
+    "currency": "USD"
+  },
+  "vendor": {
+    "name": "Apex Cloud Solutions",
+    "address": "200 Pine Street, Seattle, WA 98101",
+    "email": "accounts@apexcloud.example.com",
+    "phone": null,
+    "tax_id": "US-WA-778812"
+  },
+  "customer": {
+    "name": "Meridian Retail LLC",
+    "address": "55 Congress Ave, Austin, TX 78701",
+    "tax_id": null
+  },
+  "financials": {
+    "subtotal": 300.0,
+    "tax_rate": 10.0,
+    "tax_amount": 30.0,
+    "discount": null,
+    "shipping": null,
+    "total_amount": 330.0,
+    "amount_due": null
+  },
+  "line_items": [
+    {
+      "description": "API Gateway Hosting",
+      "quantity": 3.0,
+      "unit_price": 100.0,
+      "tax_rate": null,
+      "line_total": 300.0
+    }
+  ],
+  "extraction_metadata": {
+    "source_file": "02_missing_invoice_number.pdf",
+    "ocr_engine": "RapidOCR (PaddleOCR-ONNX) + PyMuPDF Text",
+    "extraction_status": "completed",
+    "extraction_method": "rule_based",
+    "llm_provider": "rule_based",
+    "llm_model": "deterministic-layout-v1",
+    "page_count": 1,
+    "ocr_confidence": 99.5,
+    "extraction_confidence": 0.85,
+    "prompt_injection_detected": false,
+    "warnings": [],
+    "traceability": {
+      "invoice.invoice_date": {
+        "raw_value": "2026-11-15",
+        "source_text": "Invoice Date: 2026-11-15",
+        "page": 1,
+        "confidence": 0.88
+      },
+      "invoice.due_date": {
+        "raw_value": "2026-12-15",
+        "source_text": "Due Date: 2026-12-15",
+        "page": 1,
+        "confidence": 0.88
+      },
+      "invoice.currency": {
+        "raw_value": "USD",
+        "source_text": "Currency: USD",
+        "page": 1,
+        "confidence": 0.85
+      },
+      "vendor.name": {
+        "raw_value": "Apex Cloud Solutions",
+        "source_text": "Apex Cloud Solutions",
+        "page": 1,
+        "confidence": 0.8
+      },
+      "vendor.email": {
+        "raw_value": "accounts@apexcloud.example.com",
+        "source_text": "Email: accounts@apexcloud.example.com",
+        "page": 1,
+        "confidence": 0.92
+      },
+      "vendor.tax_id": {
+        "raw_value": "US-WA-778812",
+        "source_text": "Tax ID: US-WA-778812",
+        "page": 1,
+        "confidence": 0.85
+      },
+      "customer.name": {
+        "raw_value": "Meridian Retail LLC",
+        "source_text": "Bill To: Meridian Retail LLC",
+        "page": 1,
+        "confidence": 0.82
+      },
+      "customer.address": {
+        "raw_value": "55 Congress Ave, Austin, TX 78701",
+        "source_text": "55 Congress Ave, Austin, TX 78701",
+        "page": 1,
+        "confidence": 0.78
+      },
+      "vendor.address": {
+        "raw_value": "200 Pine Street, Seattle, WA 98101",
+        "source_text": "200 Pine Street, Seattle, WA 98101",
+        "page": 1,
+        "confidence": 0.75
+      },
+      "financials.subtotal": {
+        "raw_value": "300.00",
+        "source_text": "Subtotal: 300.00",
+        "page": 1,
+        "confidence": 0.9
+      },
+      "financials.tax_rate": {
+        "raw_value": "10",
+        "source_text": "Tax (10%): 30.00",
+        "page": 1,
+        "confidence": 0.88
+      },
+      "financials.tax_amount": {
+        "raw_value": "30.00",
+        "source_text": "Tax (10%): 30.00",
+        "page": 1,
+        "confidence": 0.9
+      },
+      "financials.total_amount": {
+        "raw_value": "330.00",
+        "source_text": "Total Amount: 330.00",
+        "page": 1,
+        "confidence": 0.9
+      }
+    }
+  }
+}

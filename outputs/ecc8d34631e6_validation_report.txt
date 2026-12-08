@@ -1,0 +1,26 @@
+Invoice Number: INV-80888
+Source File: 09_duplicate_invoice_b.pdf
+Overall Status: ERROR
+Summary: Invoice failed validation with 1 error(s) and 0 warning(s).
+
+Total Fields Checked: 13
+Passed: 12 | Warnings: 0 | Errors: 1 | Review Required: 0
+
+Field                    | Extracted Value          | Status           | Issue
+----------------------------------------------------------------------------------------------------
+OCR Quality              | 99.2%                    | PASS             | Readable text extracted
+Invoice Number           | INV-80888                | PASS             | Valid
+Invoice Date             | 2026-11-25               | PASS             | Valid date
+Due Date                 | 2026-12-25               | PASS             | Valid due date
+Currency                 | USD                      | PASS             | Valid ISO currency
+Vendor Name              | Nova Design Studio       | PASS             | Found
+Vendor Tax ID            | US-NY-610293             | PASS             | Detected
+Customer Name            | Beacon Health Inc.       | PASS             | Found
+Tax Amount               | 120.0                    | PASS             | Calculation matches (8.0%)
+Total Amount             | 1620.0                   | PASS             | Calculation matches (subtotal + tax + shipping - discount)
+Line Item #1 Calculation | 1500.0                   | PASS             | 2.0 x 750.00 matches line total
+Subtotal                 | 1500.0                   | PASS             | Matches sum of line items
+Duplicate Check          | INV-80888                | ERROR            | Duplicate invoice number 'INV-80888' for vendor 'Nova Design Studio' in uploaded batch
+
+Recommended Corrections / Manual Review Actions:
+  1. Remove duplicate invoice or verify whether this is a re-submission.

@@ -1,0 +1,27 @@
+Invoice Number: INV-50820
+Source File: 06_scanned_invoice.pdf
+Overall Status: ERROR
+Summary: Invoice failed validation with 2 error(s) and 0 warning(s).
+
+Total Fields Checked: 13
+Passed: 11 | Warnings: 0 | Errors: 2 | Review Required: 0
+
+Field                    | Extracted Value          | Status           | Issue
+----------------------------------------------------------------------------------------------------
+OCR Quality              | 99.6%                    | PASS             | Readable text extracted
+Invoice Number           | INV-50820                | PASS             | Valid
+Invoice Date             | 2026-11-18               | PASS             | Valid date
+Due Date                 | 2026-12-18               | PASS             | Valid due date
+Currency                 | USD                      | PASS             | Valid ISO currency
+Vendor Name              | Summit Hardware Supply   | PASS             | Found
+Vendor Tax ID            | US-CO-442190             | PASS             | Detected
+Customer Name            | FrontRange Builders      | PASS             | Found
+Tax Amount               | 44.0                     | PASS             | Calculation matches (8.0%)
+Total Amount             | 594.0                    | PASS             | Calculation matches (subtotal + tax + shipping - discount)
+Line Item #1 Calculation | 100.0                    | ERROR            | Line Item #1 math mismatch: 45.0 x 20.00 != 100.00 (expected 900.00)
+Subtotal                 | 550.0                    | ERROR            | Subtotal (550.00) does not match sum of line items (100.00)
+Duplicate Check          | INV-50820                | PASS             | Unique within batch
+
+Recommended Corrections / Manual Review Actions:
+  1. Verify Line Item #1 quantity, unit price, and total.
+  2. Reconcile subtotal 550.00 against line item sum 100.00.

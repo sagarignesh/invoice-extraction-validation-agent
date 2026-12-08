@@ -1,0 +1,25 @@
+Invoice Number: INV-70700
+Source File: 08_multipage_invoice.pdf
+Overall Status: PASS
+Summary: All 15 validation checks passed.
+
+Total Fields Checked: 15
+Passed: 15 | Warnings: 0 | Errors: 0 | Review Required: 0
+
+Field                    | Extracted Value          | Status           | Issue
+----------------------------------------------------------------------------------------------------
+OCR Quality              | 99.5%                    | PASS             | Readable text extracted
+Invoice Number           | INV-70700                | PASS             | Valid
+Invoice Date             | 2026-11-28               | PASS             | Valid date
+Due Date                 | 2026-12-28               | PASS             | Valid due date
+Currency                 | USD                      | PASS             | Valid ISO currency
+Vendor Name              | Enterprise Systems Co…   | PASS             | Found
+Vendor Tax ID            | US-CA-9981234            | PASS             | Detected
+Customer Name            | Global FinTech Partne…   | PASS             | Found
+Tax Amount               | 250.0                    | PASS             | Calculation matches (10.0%)
+Total Amount             | 2650.0                   | PASS             | Calculation matches (subtotal + tax + shipping - discount)
+Line Item #1 Calculation | 1200.0                   | PASS             | 1.0 x 1200.00 matches line total
+Line Item #2 Calculation | 1000.0                   | PASS             | 4.0 x 250.00 matches line total
+Line Item #3 Calculation | 300.0                    | PASS             | 2.0 x 150.00 matches line total
+Subtotal                 | 2500.0                   | PASS             | Matches sum of line items
+Duplicate Check          | INV-70700                | PASS             | Unique within batch

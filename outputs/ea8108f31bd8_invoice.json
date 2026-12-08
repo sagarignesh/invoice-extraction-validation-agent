@@ -1,0 +1,181 @@
+{
+  "invoice": {
+    "invoice_number": "INV-10025",
+    "invoice_date": "2026-12-01",
+    "due_date": "2026-12-31",
+    "purchase_order_number": "PO-7784",
+    "currency": "USD"
+  },
+  "vendor": {
+    "name": "ABC Technologies Inc.",
+    "address": "450 Lexington Ave, New York, NY 10017",
+    "email": "billing@abctech.example.com",
+    "phone": "+1 212-555-0190",
+    "tax_id": "US-EIN-94-3829102"
+  },
+  "customer": {
+    "name": "XYZ Corporation",
+    "address": "100 Market Street, Newark, NJ 07102",
+    "tax_id": "US-NJ-551029"
+  },
+  "financials": {
+    "subtotal": 1250.0,
+    "tax_rate": 8.0,
+    "tax_amount": 100.0,
+    "discount": 0.0,
+    "shipping": 0.0,
+    "total_amount": 1350.0,
+    "amount_due": 1350.0
+  },
+  "line_items": [
+    {
+      "description": "Software Services",
+      "quantity": 2.0,
+      "unit_price": 500.0,
+      "tax_rate": null,
+      "line_total": 1000.0
+    },
+    {
+      "description": "Cloud Support Plan",
+      "quantity": 1.0,
+      "unit_price": 250.0,
+      "tax_rate": null,
+      "line_total": 250.0
+    }
+  ],
+  "extraction_metadata": {
+    "source_file": "01_complete_invoice.pdf",
+    "ocr_engine": "RapidOCR (PaddleOCR-ONNX)",
+    "extraction_status": "completed",
+    "extraction_method": "rule_based",
+    "llm_provider": "rule_based",
+    "llm_model": "deterministic-layout-v1",
+    "page_count": 1,
+    "ocr_confidence": 99.46,
+    "extraction_confidence": 0.94,
+    "prompt_injection_detected": false,
+    "warnings": [],
+    "traceability": {
+      "invoice.invoice_number": {
+        "raw_value": "INV-10025",
+        "source_text": "Invoice Number: INV-10025",
+        "page": 1,
+        "confidence": 0.9
+      },
+      "invoice.invoice_date": {
+        "raw_value": "2026-12-01",
+        "source_text": "Invoice Date: 2026-12-01",
+        "page": 1,
+        "confidence": 0.88
+      },
+      "invoice.due_date": {
+        "raw_value": "2026-12-31",
+        "source_text": "Due Date: 2026-12-31",
+        "page": 1,
+        "confidence": 0.88
+      },
+      "invoice.purchase_order_number": {
+        "raw_value": "PO-7784",
+        "source_text": "Purchase Order Number: PO-7784",
+        "page": 1,
+        "confidence": 0.85
+      },
+      "invoice.currency": {
+        "raw_value": "USD",
+        "source_text": "Currency: USD",
+        "page": 1,
+        "confidence": 0.85
+      },
+      "vendor.name": {
+        "raw_value": "ABC Technologies Inc.",
+        "source_text": "ABC Technologies Inc.",
+        "page": 1,
+        "confidence": 0.8
+      },
+      "vendor.email": {
+        "raw_value": "billing@abctech.example.com",
+        "source_text": "Email: billing@abctech.example.com",
+        "page": 1,
+        "confidence": 0.92
+      },
+      "vendor.phone": {
+        "raw_value": "+1 212-555-0190",
+        "source_text": "Phone: +1 212-555-0190",
+        "page": 1,
+        "confidence": 0.85
+      },
+      "vendor.tax_id": {
+        "raw_value": "US-EIN-94-3829102",
+        "source_text": "Tax ID: US-EIN-94-3829102",
+        "page": 1,
+        "confidence": 0.85
+      },
+      "customer.tax_id": {
+        "raw_value": "US-NJ-551029",
+        "source_text": "Customer Tax ID: US-NJ-551029",
+        "page": 1,
+        "confidence": 0.85
+      },
+      "customer.name": {
+        "raw_value": "XYZ Corporation",
+        "source_text": "Bill To: XYZ Corporation",
+        "page": 1,
+        "confidence": 0.82
+      },
+      "customer.address": {
+        "raw_value": "100 Market Street, Newark, NJ 07102",
+        "source_text": "100 Market Street, Newark, NJ 07102",
+        "page": 1,
+        "confidence": 0.78
+      },
+      "vendor.address": {
+        "raw_value": "450 Lexington Ave, New York, NY 10017",
+        "source_text": "450 Lexington Ave, New York, NY 10017",
+        "page": 1,
+        "confidence": 0.75
+      },
+      "financials.subtotal": {
+        "raw_value": "1250.00",
+        "source_text": "Subtotal: 1250.00",
+        "page": 1,
+        "confidence": 0.9
+      },
+      "financials.tax_rate": {
+        "raw_value": "8",
+        "source_text": "Tax (8%): 100.00",
+        "page": 1,
+        "confidence": 0.88
+      },
+      "financials.tax_amount": {
+        "raw_value": "100.00",
+        "source_text": "Tax (8%): 100.00",
+        "page": 1,
+        "confidence": 0.9
+      },
+      "financials.discount": {
+        "raw_value": "0.00",
+        "source_text": "Discount: 0.00",
+        "page": 1,
+        "confidence": 0.9
+      },
+      "financials.shipping": {
+        "raw_value": "0.00",
+        "source_text": "Shipping: 0.00",
+        "page": 1,
+        "confidence": 0.9
+      },
+      "financials.total_amount": {
+        "raw_value": "1350.00",
+        "source_text": "Total Amount: 1350.00",
+        "page": 1,
+        "confidence": 0.9
+      },
+      "financials.amount_due": {
+        "raw_value": "1350.00",
+        "source_text": "Amount Due: 1350.00",
+        "page": 1,
+        "confidence": 0.9
+      }
+    }
+  }
+}

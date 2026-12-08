@@ -1,0 +1,138 @@
+{
+  "invoice": {
+    "invoice_number": "INV-40112",
+    "invoice_date": "2026-13-45",
+    "due_date": "2026-12-30",
+    "purchase_order_number": null,
+    "currency": "USD"
+  },
+  "vendor": {
+    "name": "Horizon Consulting Group",
+    "address": "900 Peachtree St, Atlanta, GA 30309",
+    "email": "billing@horizon.example.com",
+    "phone": null,
+    "tax_id": "US-GA-883712"
+  },
+  "customer": {
+    "name": "Delta Manufacturing",
+    "address": "15 Industrial Pkwy, Detroit, MI 48201",
+    "tax_id": null
+  },
+  "financials": {
+    "subtotal": 800.0,
+    "tax_rate": 6.0,
+    "tax_amount": 48.0,
+    "discount": null,
+    "shipping": null,
+    "total_amount": 848.0,
+    "amount_due": null
+  },
+  "line_items": [
+    {
+      "description": "Strategy Workshop",
+      "quantity": 2.0,
+      "unit_price": 400.0,
+      "tax_rate": null,
+      "line_total": 800.0
+    }
+  ],
+  "extraction_metadata": {
+    "source_file": "05_invalid_date.pdf",
+    "ocr_engine": "RapidOCR (PaddleOCR-ONNX) + PyMuPDF Text",
+    "extraction_status": "completed",
+    "extraction_method": "rule_based",
+    "llm_provider": "rule_based",
+    "llm_model": "deterministic-layout-v1",
+    "page_count": 1,
+    "ocr_confidence": 99.5,
+    "extraction_confidence": 0.95,
+    "prompt_injection_detected": false,
+    "warnings": [],
+    "traceability": {
+      "invoice.invoice_number": {
+        "raw_value": "INV-40112",
+        "source_text": "Invoice Number: INV-40112",
+        "page": 1,
+        "confidence": 0.9
+      },
+      "invoice.invoice_date": {
+        "raw_value": "2026-13-45",
+        "source_text": "Invoice Date: 2026-13-45",
+        "page": 1,
+        "confidence": 0.88
+      },
+      "invoice.due_date": {
+        "raw_value": "2026-12-30",
+        "source_text": "Due Date: 2026-12-30",
+        "page": 1,
+        "confidence": 0.88
+      },
+      "invoice.currency": {
+        "raw_value": "USD",
+        "source_text": "Currency: USD",
+        "page": 1,
+        "confidence": 0.85
+      },
+      "vendor.name": {
+        "raw_value": "Horizon Consulting Group",
+        "source_text": "Horizon Consulting Group",
+        "page": 1,
+        "confidence": 0.8
+      },
+      "vendor.email": {
+        "raw_value": "billing@horizon.example.com",
+        "source_text": "Email: billing@horizon.example.com",
+        "page": 1,
+        "confidence": 0.92
+      },
+      "vendor.tax_id": {
+        "raw_value": "US-GA-883712",
+        "source_text": "Tax ID: US-GA-883712",
+        "page": 1,
+        "confidence": 0.85
+      },
+      "customer.name": {
+        "raw_value": "Delta Manufacturing",
+        "source_text": "Bill To: Delta Manufacturing",
+        "page": 1,
+        "confidence": 0.82
+      },
+      "customer.address": {
+        "raw_value": "15 Industrial Pkwy, Detroit, MI 48201",
+        "source_text": "15 Industrial Pkwy, Detroit, MI 48201",
+        "page": 1,
+        "confidence": 0.78
+      },
+      "vendor.address": {
+        "raw_value": "900 Peachtree St, Atlanta, GA 30309",
+        "source_text": "900 Peachtree St, Atlanta, GA 30309",
+        "page": 1,
+        "confidence": 0.75
+      },
+      "financials.subtotal": {
+        "raw_value": "800.00",
+        "source_text": "Subtotal: 800.00",
+        "page": 1,
+        "confidence": 0.9
+      },
+      "financials.tax_rate": {
+        "raw_value": "6",
+        "source_text": "Tax (6%): 48.00",
+        "page": 1,
+        "confidence": 0.88
+      },
+      "financials.tax_amount": {
+        "raw_value": "48.00",
+        "source_text": "Tax (6%): 48.00",
+        "page": 1,
+        "confidence": 0.9
+      },
+      "financials.total_amount": {
+        "raw_value": "848.00",
+        "source_text": "Total Amount: 848.00",
+        "page": 1,
+        "confidence": 0.9
+      }
+    }
+  }
+}
